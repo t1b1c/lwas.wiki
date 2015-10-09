@@ -37,5 +37,6 @@ A typical `form` looks like bellow:
 
 ### SelectorWebPart
 #### Usage
+[[/images/example_selector.png]]
 #### Lifetime
 #### References
