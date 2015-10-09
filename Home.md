@@ -20,3 +20,5 @@ The screens are the user interface in LWAS and have components that make availab
 
 A LWAS screen structure may vary depending on which components where made available in the ASP.NET master or individual ```page.aspx```. The typical, complete app structure is:
 [[/images/lwas_app_structure.png]]
+
+More reference documentation for screen components in [this separate page](https://github.com/t1b1c/lwas/wiki/Screen-components).
