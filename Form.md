@@ -53,7 +53,7 @@ commands can be chained together and mixed with milestones in a single set by se
 2. `edit` puts the component in active state and makes editable all controls that are not locked permanently
 3. `save` flags the component to require saving data. The actual save operation will be performed later in the `completion` phase
 4. `delete` flags the component to require deletion of data. The actual delete operation will be performed later in the `completion` phase
-5. `insert` discards the `[`CurrentItem`](#currentitem-and-currentitemdata) and creates another one with all fields reset to default or empty if no default value. 
+5. `insert` discards the [`CurrentItem`](#currentitem-and-currentitemdata) and creates another one with all fields reset to default or empty if no default value. 
 6. `reset` resets the component; used when there's no need to load / refresh the data
 
 ##### ReceiveData
