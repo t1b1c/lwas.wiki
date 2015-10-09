@@ -14,14 +14,26 @@ The `form` milestones:
 
 #### References
 
-##### CurrentItem
-The `form` should always have a current item. It can become empty in workflow either because of a  
+##### CurrentItem and CurrentItem.Data
+The `CurrentItem` stores the data currently loaded in the form and some other properties needed internally by the component.
+The important path is `CurrentItem.Data` which represents a record built from all `pull` and `push` of all properties of all controls in the `form`. The structure of the record depends solely on the component controls and not on the database record it gets in [`ReceiveData`](#receivedata). A database record must have at least the same columns to be compatible with the `form`.
+
+The `form` should always have a current item. However it can become empty in workflow either because of a  
 `form.ReceiveData = `  
 or  
 `form.ReceiveData = commander.LastReader` and `LastReader` is empty.
 
 ##### Command
 This property is used to make the `form` perform specific CRUD operations on the data.  
-Synopsis: `form.Command = {command}` with `{command}` been one of:
+Can only be set by a developer in a flow.  
+Synopsis:   
+`form.Command = {command}`  
+commands can be chained together and mixed with milestones in a single set by separating them with a comma:  
+`form.Command = a {command},another {command},some milestone` 
 
-1. `view` command flags the component 
+`{command}` can be one of:
+
+1. `view`. This command is used to reset to component and should be chained with loading / refreshing the data
+
+
+#### ReceiveData
