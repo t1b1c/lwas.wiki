@@ -1,10 +1,9 @@
-### FormViewWebPart
-#### Usage
+## Usage
 The `FormViewWebPart` component (short-named `form`) is used to work with a single record at a time, displayed as a form. This is a [working component](About-components#working-components).
 A typical `form` looks like bellow:
 [[/images/example_form.png]]
 
-#### Lifetime
+## Lifetime
 Read the special note regarding life cycle on [working components](About-components#working-components).  
 The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).  
 The `form` milestones:  
@@ -12,11 +11,16 @@ The `form` milestones:
 1.  `firstload` is a [specific milestone](About-components#component-specific-milestones). It occurs only when the screen is first loaded or if the screen is re-loaded, such as when a navigation to itself happens. At this point the component is ready to perform any flow.   
 2.  `view` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `view`](#command) has been done. 
 
-#### References
-
+## References
+The following are the relevant properties of this component.
 ##### CurrentItem and CurrentItem.Data
 The `CurrentItem` stores the data currently loaded in the form and some other properties needed internally by the component.
 The important path is `CurrentItem.Data` which represents a record built from all `pull` and `push` of all properties of all controls in the `form`. The structure of the record depends solely on the component controls and not on the database record it gets in [`ReceiveData`](#receivedata). A database record must have at least the same columns to be compatible with the `form`.
+
+Synopsis:  
+`form.CurrentItem.Data.{some field} = some value or another field maybe from another component`  
+or  
+`another field maybe in another component = form.CurrentItem.Data.{some field}`
 
 The `form` should always have a current item. However it can become empty in workflow either because of a  
 `form.ReceiveData = `  
@@ -25,7 +29,8 @@ or
 
 ##### Command
 This property is used to make the `form` perform specific CRUD operations on the data.  
-Has to be set by a developer in a flow.  
+Has to be set by a developer in a flow. 
+
 Synopsis:   
 `form.Command = {command}`  
 commands can be chained together and mixed with milestones in a single set by separating them with a comma:  
@@ -37,7 +42,9 @@ commands can be chained together and mixed with milestones in a single set by se
 
 
 ##### ReceiveData
-Loads the data and displays it. Destroys and re-creates the [`CurrentItem`](#currentitem-and-currentitemdata) and loads the data into [`CurrentItem.Data`](##currentitem-and-currentitemdata)  
-Can be set by a developer in a flow but can be set internally by the component if it's bound to a `DataSource` (deprecated).  
+Loads the data and displays it. First it empties [`CurrentItem`](#currentitem-and-currentitemdata) and then loads the data into [`CurrentItem.Data`](##currentitem-and-currentitemdata). If set to empty will also make [`CurrentItem`](#currentitem-and-currentitemdata) empty.  
+Can be set by a developer in a flow and can also be set automatically by the component if it's bound to a `DataSource` (deprecated).
+
 Synopsis: `form.ReceiveData = commander.LastReader`  
-Currently only the [`commander`](commander) component can set this property.
+
+Currently only the [`commander`](commander) component can set this property.  
