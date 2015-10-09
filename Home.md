@@ -2,7 +2,7 @@ This wiki is focused on documentation for LWAS developers and assumes there's a 
 
 The "About" pages are overview for their specific topic.
 
-The page structure:
+The wiki structure:
 
 1. **Usage** states the role and gives examples 
 2. **Lifetime** focuses on important notes about what happens internally and when
