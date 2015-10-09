@@ -38,29 +38,35 @@ A typical `form` looks like bellow:
 [[/images/example_form.png]]
 
 #### Lifetime
-Read the special note regarding life cycle on [working components](#working-components).
-The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).
-The `form` **specific** lifetime milestones:  
-1. **firstload** occurs only when the screen is first loaded or if the screen is re-loaded, such as when a navigation to itself happens. At this point the component is ready to perform any flow. Typically at this milestone should be launched the load data and display flows
-2. **view** 
+Read the special note regarding life cycle on [working components](#working-components).  
+The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).  
+The `form` milestones:  
+
+1.  **firstload** occurs only when the screen is first loaded or if the screen is re-loaded, such as when a navigation to itself happens. At this point the component is ready to perform any flow. Typically at this milestone should be launched the flows to load data and display  
+2.  **view** 
+
 #### References
 
 ### GridViewWebPart
 #### Usage
 [[/images/example_grid.png]]
 #### Lifetime
-Read the special note regarding life cycle on [working components](#working-components)
-The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).
-The `grid` **specific** lifetime milestones:  
-1. 
+Read the special note regarding life cycle on [working components](#working-components).  
+The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).  
+The `grid` milestones:  
+
+1. **firstload** 
+
 #### References
 
 ### SelectorWebPart
 #### Usage
 [[/images/example_selector.png]]
 #### Lifetime
-Read the special note regarding life cycle on [working components](#working-components)
-The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).
-The `selector` **specific** lifetime milestones:  
-1. 
+Read the special note regarding life cycle on [working components](#working-components).  
+The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).  
+The `selector` milestones:  
+
+1. **firstload**
+
 #### References
