@@ -5,13 +5,13 @@ A typical `form` looks like bellow:
 [[/images/example_form.png]]
 
 ## Lifetime
-Read the special note regarding life cycle on [working components](About-components#working-components).  
+Read the note regarding life cycle on [working components](About-components#working-components).  
 The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).  
 The `form` milestones:  
 
 1.  `firstload` is a [specific milestone](About-components#component-specific-milestones). It occurs only when the screen is first loaded or if the screen is re-loaded, such as when a navigation to itself happens. At this point the component is ready to perform any flow.
-2. `get bound source` is a [specific milestone](About-components#component-specific-milestones) that requests for the [`DataSources`](#datasources) to be set. This milestone is raised twice, once for each time the component is built. 
-3. `get bound source {field}` is a [specific milestone](About-components#component-specific-milestones) raised for each `{field}` in [`DataSources`](#datasources). At this point the [`ContextData`](#contextdata) has been loaded. This milestone is raised twice for each field, once for each time the component is built 
+2. `get bound sources` is a [specific milestone](About-components#component-specific-milestones) that requests for the [`DataSources`](#datasources) to be set. This milestone is raised twice, once for each time the component is built. The first time is before `firstload`. The last time is after `last-build`
+3. `get bound source {field}` is a [specific milestone](About-components#component-specific-milestones) raised by `get bound sources` for each `{field}` in [`DataSources`](#datasources). At this point the [`ContextData`](#contextdata) has been loaded.  
 4.  `view` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `view`](#command) has been done. 
 5. `edit` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `edit`](#command) has been done.
 6. `save` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `save`](#command) has been done.
@@ -62,6 +62,10 @@ commands can be chained together and mixed with milestones in a single set by se
 ##### ContextData
 
 ##### DataSources
+
+##### Milestone
+
+##### PassLastCheck
 
 ##### ReceiveData
 Loads the data and displays it. First it empties [`CurrentItem`](#currentitem-and-currentitemdata) and then loads the data into [`CurrentItem.Data`](##currentitem-and-currentitemdata). If set to empty will also make [`CurrentItem`](#currentitem-and-currentitemdata) empty.  
