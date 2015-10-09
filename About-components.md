@@ -1,6 +1,6 @@
-This is the screen components references page. Must read [the overview](home#references) first.
+This is about things all screen components have in common. Must read [the overview](home#references) first.
 
-### Things all components have in common 
+##### Things all components have in common 
 Every component has an `ID`. Knowing the `ID` of a component is important to be able to target it in flows. The `ID` must abide to the rules defined by ASP.NET
 > Only combinations of alphanumeric characters and the underscore character ( _ ) are valid values for this property. Including spaces or other invalid characters will cause an ASP.NET page parser error  
 
