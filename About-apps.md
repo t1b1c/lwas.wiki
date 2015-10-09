@@ -10,7 +10,7 @@ A LWAS app is a web app thus is bound to the same restrictions imposed by the st
 
 That been said, [LWAS does implement it's own lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones&referringTitle=LWAS%20explained). 
 
-##### Structure of an app
+##### About app structure
 
 A LWAS app consists of ```database``` and ```screens```. 
 
