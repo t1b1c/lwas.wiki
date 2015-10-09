@@ -25,7 +25,7 @@ All components raise milestones during LWAS lifetime. These milestone can be:
 ##### Lifetime notification milestones 
 are built into the component and have the purpose to notify about important steps in the lifetime, such as the creation, change or completion phases (these 3 are common to all components). Every component launches lifetime notification at its turn. The order in which components launch lifetime notification defaults to the order in which they are added to the screen and can be changed by setting `Initialization`,  `Creation`, `Change`, `Completion` properties for each component.
 ##### Command notification milestones 
-are launched before, during or after the component performs a command. These milestones should not be confused for the commands themselves (often they share the same name). These commands are _hooks_ that allows to chain together (e.g. cascade) multiple commands.
+are launched before, during or after the component performs a command. These milestones should not be confused for the commands themselves (often they share the same name). These milestones are _hooks_ that allows to chain together (e.g. cascade) multiple commands.
 ##### Component-specific milestones 
 are unique to each component and are used to notify about special operations that a component might perform
 ##### Custom milestones 
