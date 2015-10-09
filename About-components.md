@@ -1,4 +1,4 @@
-This is about things all screen components have in common. Must read [the overview](home#references) first.
+What all screen components have in common. Must read [the overview](home#references) first.
 
 ##### About the `ID` 
 Every component has an `ID`. Knowing the `ID` of a component is important to be able to target it in flows. The `ID` must abide to the rules defined by ASP.NET
