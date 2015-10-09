@@ -6,7 +6,7 @@ Every component has an `ID`. Knowing the `ID` of a component is important to be 
 
 There are two types of components in a page:
 ##### Static components
-are those available automatically upon creation of the screen. These are called _static_ because they always have the same `ID`
+are those available automatically upon creation of the screen. These are called _static_ and should always have the same `ID`
 ##### Dynamic components
 are created by the developer and have a different `ID` each time. The system generates an `ID` automatically for every dynamic component after adding it to the screen if is not defined. The `ID` should be (re)defined by the developer to be meaningful about the role of that component on the screen and should be prefixed with the component type. E.g a form for working with an invoice general information should be named `formInvoiceInfo` 
 
