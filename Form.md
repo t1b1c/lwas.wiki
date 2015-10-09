@@ -25,7 +25,7 @@ or
 
 ##### Command
 This property is used to make the `form` perform specific CRUD operations on the data.  
-Can only be set by a developer in a flow.  
+Has to be set by a developer in a flow.  
 Synopsis:   
 `form.Command = {command}`  
 commands can be chained together and mixed with milestones in a single set by separating them with a comma:  
@@ -36,4 +36,8 @@ commands can be chained together and mixed with milestones in a single set by se
 1. `view`. This command is used to reset to component and should be chained with loading / refreshing the data
 
 
-#### ReceiveData
+##### ReceiveData
+Loads the data and displays it. Destroys and re-creates the [`CurrentItem`](#currentitem-and-currentitemdata) and loads the data into [`CurrentItem.Data`](##currentitem-and-currentitemdata)  
+Can be set by a developer in a flow but can be set internally by the component if it's bound to a `DataSource` (deprecated).  
+Synopsis: `form.ReceiveData = commander.LastReader`  
+Currently only the [`commander`](commander) component can set this property.
