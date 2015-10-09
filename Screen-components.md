@@ -12,12 +12,25 @@ are created by the developer and have a different `ID`. The system generates an 
 
 ### FormViewWebPart
 #### Usage
-The `FormViewWebPart` component is used to work with a single record at a time, displayed as a form and is short-named `form`. 
+The `FormViewWebPart` component (short-named `form`) is used to work with a single record at a time, displayed as a form. 
+A typical `form` looks like bellow:
+[[/images/example_form.png]]
+
+A `form` may or may not have a `Title` ("Problema" in the picture above) and has the following display structure organized in sections:  
+* Under the `Title` there's a row of buttons (`Afiseaza`, `Adauga` etc.) corresponding to the `Commanders` section (the buttons here are in fact `Commander` controls). Typically these `commanders` launch builtin commands that perform various operations in the form such refresh the data, unblock the record for editing, save or delete the data
+* Between `Title` and `Commanders` there's a `Header` which rarely used. It has a blue background an might be used for heads up (warning and such)
+* Bellow `Commanders` there's another section seldom used nowadays (deprecated): `Selectors`. This section will display the `Link.Text` for the [Selectors](https://github.com/t1b1c/lwas/wiki/Screen-components#SelectorWebPart) attached to the form
+
 #### Lifetime
 #### References
 
 ### GridViewWebPart
 #### Usage
+[[/images/example_grid.png]]
 #### Lifetime
 #### References
 
+### SelectorWebPart
+#### Usage
+#### Lifetime
+#### References
