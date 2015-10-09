@@ -40,7 +40,7 @@ A typical `form` looks like bellow:
 #### Lifetime
 Read the special note regarding life cycle on [working components](#working-components).
 The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).
-The `form` **specific** lifetime milestones:
+The `form` **specific** lifetime milestones:  
 1. **firstload** occurs only when the screen is first loaded or if the screen is re-loaded, such as when a navigation to itself happens. At this point the component is ready to perform any flow. Typically at this milestone should be launched the load data and display flows
 2. **view** 
 #### References
@@ -51,7 +51,7 @@ The `form` **specific** lifetime milestones:
 #### Lifetime
 Read the special note regarding life cycle on [working components](#working-components)
 The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).
-The `grid` **specific** lifetime milestones:
+The `grid` **specific** lifetime milestones:  
 1. 
 #### References
 
@@ -61,6 +61,6 @@ The `grid` **specific** lifetime milestones:
 #### Lifetime
 Read the special note regarding life cycle on [working components](#working-components)
 The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).
-The `selector` **specific** lifetime milestones:
+The `selector` **specific** lifetime milestones:  
 1. 
 #### References
