@@ -1,6 +1,6 @@
 This is about things all screen components have in common. Must read [the overview](home#references) first.
 
-##### Things all components have in common 
+##### About the `ID` 
 Every component has an `ID`. Knowing the `ID` of a component is important to be able to target it in flows. The `ID` must abide to the rules defined by ASP.NET
 > Only combinations of alphanumeric characters and the underscore character ( _ ) are valid values for this property. Including spaces or other invalid characters will cause an ASP.NET page parser error  
 
@@ -8,7 +8,7 @@ By the way they created, there are two types of components in a page:
 ##### Static components
 are those available automatically upon creation of the screen. These are called _static_ and should always have the same [ID](#things-all-components-have-in-common)
 ##### Dynamic components
-are created by the developer and have a different `ID`. The system generates an `ID` automatically for every dynamic component after adding it to the screen if is not defined. The `ID` should be [(re)defined by the developer](#things-all-components-have-in-common) to be meaningful about the role of that component on the screen and should be prefixed with the component type. E.g a form for working with an invoice general information should be named `formInvoiceInfo`
+are created by the developer and have a different `ID`. The system generates an `ID` automatically for every dynamic component after adding it to the screen if is not defined. The `ID` should be [(re)defined by the developer](#about-the-id) to be meaningful about the role of that component on the screen and should be prefixed with the component type. E.g a form for working with an invoice general information should be named `formInvoiceInfo`
 
 By the role in the user interface there are two types of components in a page
 ##### Working components. 
