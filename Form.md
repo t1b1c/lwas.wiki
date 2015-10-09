@@ -38,8 +38,12 @@ commands can be chained together and mixed with milestones in a single set by se
 
 `{command}` can be one of:
 
-1. `view`. This command is used to reset to component and should be chained with loading / refreshing the data
-
+1. `view` used to reset to component and should be chained with loading / refreshing the data
+2. `edit` puts the component an active state and makes editable all controls that are not locked permanently
+3. `save` flags the component to require saving data. The actual save operation will be performed later in the `completion` phase
+4. `delete` flags the component to require deletion of data. The actual delete operation will be performed later in the `completion` phase
+5. `insert` discards the `[`CurrentItem`](#currentitem-and-currentitemdata) and creates another one with all fields reset to default or empty if no default value. 
+6. `reset` resets the component; used when there's no need to load / refresh the data
 
 ##### ReceiveData
 Loads the data and displays it. First it empties [`CurrentItem`](#currentitem-and-currentitemdata) and then loads the data into [`CurrentItem.Data`](##currentitem-and-currentitemdata). If set to empty will also make [`CurrentItem`](#currentitem-and-currentitemdata) empty.  
