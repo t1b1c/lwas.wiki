@@ -30,18 +30,19 @@ The `form` milestones:
 
 ## References
 The following are the relevant properties of this component.
-##### CurrentItem and CurrentItem.Data
-The `CurrentItem` stores the data currently loaded in the form and some other properties needed internally by the component.
-The important path is `CurrentItem.Data` which represents a record built from all `pull` and `push` of all properties of all controls in the `form`. This record depends solely on the component controls and not on the database record it gets in [`ReceiveData`](#receivedata). A database record must have at least the same columns to be compatible with the `form`.
 
-Synopsis:  
-> This property is usually shortened to `form.Data`. Thus `form.Data equals form.CurrentItem.Data`  
-  
-`form.Data.{some field} = some value or another field maybe from another component`  
-or  
-`another field maybe in another component = form.Data.{some field}`
+##### BoundControls
+This is a list of "bound controls", resulted from the component built, that need their own set of records (e.g. `DropDownList`, `Lookup`).  
+All controls in this list have a property `DataSource` that will be set to the data of the corresponding field in the [`DataSources`](#datasources) property. This will be done internally by the component _after_ `get bound source {field}`.  
+This list is accessible by field and then by index, i.e.  
+`form.BoundControls.{field}` will give a list of all bound controls that load from that field and  
+`form.BoundControls.{field}.0` will give access to the first control and its properties. However this is not reliable as the control itself is created twice (and destroyed once) during [the LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones)
 
-The `form` should always have a current item. However `CurrentItem` can be set empty (i.e. `CurrentItem.Data` does not exists and will throw an exception) by [`ReceiveData`](#receivedata)
+Synopsis (for a `DropDownList`):  
+`form.BoundControls.{field}.0.SelectedItem.Value = some field holding an ID from the same table as {field}`  
+`form.Data.{another field} = form.BoundControls.{field}.0.SelectedItem.Text`
+
+##### Checks
 
 ##### Command
 This property is used to make the `form` perform specific CRUD operations on the data.  
@@ -61,23 +62,24 @@ commands can be chained together and mixed with milestones in a single set by se
 5. `insert` discards the [`CurrentItem`](#currentitem-and-currentitemdata) and creates another one with all fields reset to default or empty if no default value. 
 6. `reset` resets the component; used when there's no need to load / refresh the data
 
-##### BoundControls
-This is a list of "bound controls", resulted from the component built, that need their own set of records (e.g. `DropDownList`, `Lookup`).  
-All controls in this list have a property `DataSource` that will be set to the data of the corresponding field in the [`DataSources`](#datasources) property. This will be done internally by the component _after_ `get bound source {field}`.  
-This list is accessible by field and then by index, i.e.  
-`form.BoundControls.{field}` will give a list of all bound controls that load from that field and  
-`form.BoundControls.{field}.0` will give access to the first control and its properties. However this is not reliable as the control itself is created twice (and destroyed once) during [the LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones)
-
-Synopsis (for a `DropDownList`):  
-`form.BoundControls.{field}.0.SelectedItem.Value = some field holding an ID from the same table as {field}`  
-`form.Data.{another field} = form.BoundControls.{field}.0.SelectedItem.Text`
-
 ##### ContextItem and ContextData
 In a `form` the `ContextItem` is the same as [`CurrentItem`](#currentitem-and-currentitemdata) but is loaded only before `get bound source {field}` and each time the component is built. After these operations the property is discarded i.e. `form.ContextItem = `.  
 `ContextData` is a shorthand for `ContextItem.Data` thus, in a `form`, the `ContextData` holds the same record as `CurrentItem.Data` as long as `ContextItem` is not empty.  
 
 Synopsis:  
 `a view parameter = form.ContextData.{field}`
+##### CurrentItem and CurrentItem.Data
+The `CurrentItem` stores the data currently loaded in the form and some other properties needed internally by the component.
+The important path is `CurrentItem.Data` which represents a record built from all `pull` and `push` of all properties of all controls in the `form`. This record depends solely on the component controls and not on the database record it gets in [`ReceiveData`](#receivedata). A database record must have at least the same columns to be compatible with the `form`.
+
+Synopsis:  
+> This property is usually shortened to `form.Data`. Thus `form.Data equals form.CurrentItem.Data`  
+  
+`form.Data.{some field} = some value or another field maybe from another component`  
+or  
+`another field maybe in another component = form.Data.{some field}`
+
+The `form` should always have a current item. However `CurrentItem` can be set empty (i.e. `CurrentItem.Data` does not exists and will throw an exception) by [`ReceiveData`](#receivedata)
 
 ##### DataSources
 `DataSources` holds a subset of the form record that is found in [`CurrentItem.Data`](#currentitem-and-currentitemdata).  
