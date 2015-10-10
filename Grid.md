@@ -20,9 +20,10 @@ The `grid` has the same lifetime as `form`. The specifics are bellow:
 The following are the relevant properties of this component.
 
 ##### Checks
+Same as in [`form`](form#checks)
 
 ##### Command
-Same as in [`form`](form#currentitem-and-currentitemdata) with some changes.  
+Same as in [`form`](form#command) with some changes.  
 
 The `insert` command doesn't discard the `CurrentItem` (as the [`form`](form#currentitem-and-currentitemdata) does) but instead deactivates it and creates a new [`item`](#items) with an empty record and sets it to `CurrentItem`.
 
