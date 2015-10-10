@@ -45,8 +45,16 @@ Same as in [`form`](form#currentitem-and-currentitemdata) except the `grid` does
 In a `grid` the `CurrentItem` is set internally by a [`select` command](#command) or an [`insert` command](#command).
 
 ##### DisablePaginater
+If set to `true` will hide the [`Paginater`](#paginater)
+
+Synopsis:  
+`grid.DisablePaginater = true`
 
 ##### DisableFilters
+If set to `true` will hide the filters row, thus the [`Filter`](#filter) won't work.
+
+Synopsis:  
+`grid.DisableFilter = true`
 
 ##### Filter
 
