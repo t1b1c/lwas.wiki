@@ -57,12 +57,28 @@ Synopsis:
 `grid.DisableFilter = true`
 
 ##### Filter
+Should be a comma separated list of fields from the [`item` record](#items).  
+Each time is set it adds a [`filter item`](#filteritems).
+
+Synopsis:  
+`grid.Filter = {a field},{another field},{some field}`
 
 ##### FilterItems
+A `FilterItem` has the same structure as an [`Item`](#items) but `FilterItems.Data` holds a record set by the [`Filter`](#filter) property.  
+`FilterItem.Data` is changed automatically by the controls that bind (pull and push) to its fields whenever an user interacts with them.
 
 ##### Items
-An `item` holds in `Data` a record built from all `pull` and `push` from all controls from the `Template` section of the `grid`. 
-`Items` is a list of all items the `grid` knows at a certain time. This list can be changed by CRUD operations (`insert`, `update`, `delete`) or by [`ReceiveData`](#receivedata).
+An `item` holds in `Data` a record built from all `pull` and `push` from all controls from the `Template` section of the `grid`.  
+`Items` is a list of all items the `grid` knows at a certain time.  
+This list can be changed by CRUD operations (`insert`, `update`, `delete`) or by [`ReceiveData`](#receivedata).
+
+`Items` is accessible by index e.g.:  
+`grid.Items.0.Data.{some fields} = some value or other field`
+
+Each `item` is rendered in one or more `grid` rows, depending on the Template section of the `grid`.  
+An `Item.Data` is changed automatically by the controls that bind (`pull` and `push`) to its fields whenever an user interacts with them.  
+The grid can have multiple `items` active although only one is the [`CurrentItem`](#currentitem).  
+Any [`command`] will be run against all active `items`.
 
 ##### Paginater
 The `paginater` property controls the `grid` pagination through several properties and internal operations launched by the VCR-like buttons (`<|`, `<<`, `>>`, `|>`).  
@@ -77,4 +93,4 @@ The `paginater` property controls the `grid` pagination through several properti
 ##### ReceiveData
 Same as in [`form`](form#receivedata) except the `grid` doesn't set the `CurrentItem` but instead loads the data in [`items`](#items). 
 
-Not all data set to `ReceiveData` is loaded into [`items`](#items). Only the data that match the `grid` filters and [`Paginater.CurrentPage`](#paginater) is loaded, the rest is skipped.
+Not all data set to `ReceiveData` is loaded into [`items`](#items). Only the data that match the [`grid` filters](#filter) and [`Paginater.CurrentPage`](#paginater) is loaded, the rest is skipped.
