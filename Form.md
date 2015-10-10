@@ -14,18 +14,19 @@ The `form` milestones:
 1.  `firstload` is a [specific milestone](About-components#component-specific-milestones). It occurs only when the screen is first loaded or if the screen is re-loaded, such as when a navigation to itself happens. At this point the component is ready to perform any flow.
 2. `get bound sources` is a [specific milestone](About-components#component-specific-milestones) that requests for the [`DataSources`](#datasources) to be set. This milestone is raised twice, once for each time the component is built. The first time is before `firstload`. The last time is after `last-build`
 3. `get bound source {field}` is a [specific milestone](About-components#component-specific-milestones) raised by `get bound sources` for each `{field}` in [`DataSources`](#datasources). At this point the [`ContextData`](#contextitem-and-contextdata) has been loaded.  
-4.  `view` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `view`](#command) has been done. 
-5. `edit` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `edit`](#command) has been done.
-6. `save` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `save`](#command) has been done.
-7. `save-insert` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is new i.e. created with `insert`. E.g. can be chained with `commander.ExecuteKey = {some table}_insert`
-8. `save-update` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is not new i.e. was set by [`ReceiveData`](#receivedata). E.g. can be chained with `commander.ExecuteKey = {some table}_update`
-9. `saved` is a [special milestone](About-components#component-specific-milestones) that notifies when the actual save operation has been performed
-10. `delete` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `delete`](#command) has been done.
-11. `save-delete` is a [special milestone](About-components#component-specific-milestones) that notifies when the delete operation requires the storage to carry on the operation. It occurs after the `delete` command was given and when the component is in the `completion` phase. E.g. can be chained with `commander.ExecuteKey = {some table}_delete`
-12. `deleted` is a [special milestone](About-components#component-specific-milestones) that notify when the actual delete operation has been performed
-13. `insert` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `insert`](#command) has been done. 
-14. `reset` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `reset`](#command) has been done. 
-15. `last-build` occurs in the `completion` phase right before the component is built the second time but after the CRUD operations were completed. This is the latest point when the component can change the [`CurrentItem`](#currentitem-and-currentitemdata).
+4. `item` is a [special milestone](About-components#component-specific-milestones) that notifies when a `CurrentItem` is set
+5. `view` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `view`](#command) has been done. 
+6. `edit` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `edit`](#command) has been done.
+7. `save` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `save`](#command) has been done.
+8. `save-insert` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is new i.e. created with `insert`. E.g. can be chained with `commander.ExecuteKey = {some table}_insert`
+9. `save-update` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is not new i.e. was set by [`ReceiveData`](#receivedata). E.g. can be chained with `commander.ExecuteKey = {some table}_update`
+10. `saved` is a [special milestone](About-components#component-specific-milestones) that notifies when the actual save operation has been performed
+11. `delete` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `delete`](#command) has been done.
+12. `save-delete` is a [special milestone](About-components#component-specific-milestones) that notifies when the delete operation requires the storage to carry on the operation. It occurs after the `delete` command was given and when the component is in the `completion` phase. E.g. can be chained with `commander.ExecuteKey = {some table}_delete`
+13. `deleted` is a [special milestone](About-components#component-specific-milestones) that notify when the actual delete operation has been performed
+14. `insert` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `insert`](#command) has been done. 
+15. `reset` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `reset`](#command) has been done. 
+16. `last-build` occurs in the `completion` phase right before the component is built the second time but after the CRUD operations were completed. This is the latest point when the component can change the [`CurrentItem`](#currentitem-and-currentitemdata).
 
 ## References
 The following are the relevant properties of this component.
