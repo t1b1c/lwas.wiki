@@ -46,10 +46,16 @@ An `item` holds in `Data` a record built from all `pull` and `push` from all con
 `Items` is a list of all items the `grid` knows at a certain time. This list can be changed by CRUD operations (`insert`, `update`, `delete`) or by [`ReceiveData`](#receivedata).
 
 ##### Paginater
-The `paginater` property 
-
+The `paginater` property controls the `grid` pagination through several properties and internal operations launched by the VCR-like buttons (`<|`, `<<`, `>>`, `|>`).  
+  
+`grid.Paginater.CurrentPage` sets what page the `grid` is on.  
+`grid.Paginater.IsFrozen` if set to `true` will hide the VCR-like buttons.  
+`grid.Paginater.PagesCount` is set by `grid` in [`ReceiveData`](#receivedata).  
+`grid.Paginater.PageSize` sets how many records are in a page.  
+`grid.Paginater.ResultsCount` is set by `grid` in [`ReceiveData`](#receivedata).   
+`grid.Paginater.StartIndex` is computed from `CurrentPage` and `PageSize` and used by the `grid` in each [`ReceiveData`](#receivedata) to determine the data that is loaded into [`items`](#items)
 
 ##### ReceiveData
 Same as in [`form`](form#receivedata) except the `grid` doesn't set the `CurrentItem` but instead loads the data in [`items`](#items). 
 
-Not all data set to `ReceiveData` is loaded into [`items`](#items). Only the data that match the `grid` filters and [`paginater`](#paginater) current page is loaded, the rest is skipped.
+Not all data set to `ReceiveData` is loaded into [`items`](#items). Only the data that match the `grid` filters and [`Paginater.CurrentPage`](#paginater) is loaded, the rest is skipped.
