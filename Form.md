@@ -13,13 +13,13 @@ The `form` milestones:
 
 1.  `firstload` is a [specific milestone](About-components#component-specific-milestones). It occurs only when the screen is first loaded or if the screen is re-loaded, such as when a navigation to itself happens. At this point the component is ready to perform any flow.
 2. `get bound sources` is a [specific milestone](About-components#component-specific-milestones) that requests for the [`DataSources`](#datasources) to be set. This milestone is raised twice, once for each time the component is built. The first time is before `firstload`. The last time is after `last-build`
-3. `get bound source {field}` is a [specific milestone](About-components#component-specific-milestones) raised by `get bound sources` for each `{field}` in [`DataSources`](#datasources). At this point the [`ContextData`](#contextdata) has been loaded.  
+3. `get bound source {field}` is a [specific milestone](About-components#component-specific-milestones) raised by `get bound sources` for each `{field}` in [`DataSources`](#datasources). At this point the [`ContextData`](#contextitem-and-contextdata) has been loaded.  
 4.  `view` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `view`](#command) has been done. 
 5. `edit` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `edit`](#command) has been done.
 6. `save` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `save`](#command) has been done.
 7. `save-insert` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is new i.e. created with `insert`. E.g. can be chained with `commander.ExecuteKey = {some table}_insert`
 8. `save-update` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is not new i.e. was set by [`ReceiveData`](#receivedata). E.g. can be chained with `commander.ExecuteKey = {some table}_update`
-9. `saved` is a [special milestone](About-components#component-specific-milestones) that notify when the actual save operation has been performed
+9. `saved` is a [special milestone](About-components#component-specific-milestones) that notifies when the actual save operation has been performed
 10. `delete` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `delete`](#command) has been done.
 11. `save-delete` is a [special milestone](About-components#component-specific-milestones) that notifies when the delete operation requires the storage to carry on the operation. It occurs after the `delete` command was given and when the component is in the `completion` phase. E.g. can be chained with `commander.ExecuteKey = {some table}_delete`
 12. `deleted` is a [special milestone](About-components#component-specific-milestones) that notify when the actual delete operation has been performed
@@ -31,12 +31,14 @@ The `form` milestones:
 The following are the relevant properties of this component.
 ##### CurrentItem and CurrentItem.Data
 The `CurrentItem` stores the data currently loaded in the form and some other properties needed internally by the component.
-The important path is `CurrentItem.Data` which represents a record built from all `pull` and `push` of all properties of all controls in the `form`. The structure of the record depends solely on the component controls and not on the database record it gets in [`ReceiveData`](#receivedata). A database record must have at least the same columns to be compatible with the `form`.
+The important path is `CurrentItem.Data` which represents a record built from all `pull` and `push` of all properties of all controls in the `form`. This record depends solely on the component controls and not on the database record it gets in [`ReceiveData`](#receivedata). A database record must have at least the same columns to be compatible with the `form`.
 
 Synopsis:  
-`form.CurrentItem.Data.{some field} = some value or another field maybe from another component`  
+> This property is usually shortened to `form.Data`. Thus `form.Data equals form.CurrentItem.Data`  
+  
+`form.Data.{some field} = some value or another field maybe from another component`  
 or  
-`another field maybe in another component = form.CurrentItem.Data.{some field}`
+`another field maybe in another component = form.Data.{some field}`
 
 The `form` should always have a current item. However `CurrentItem` can be set empty (i.e. `CurrentItem.Data` does not exists and will throw an exception) by [`ReceiveData`](#receivedata)
 
@@ -58,9 +60,31 @@ commands can be chained together and mixed with milestones in a single set by se
 5. `insert` discards the [`CurrentItem`](#currentitem-and-currentitemdata) and creates another one with all fields reset to default or empty if no default value. 
 6. `reset` resets the component; used when there's no need to load / refresh the data
 
-##### ContextData
+##### BoundControls
+This is a list of "bound controls", resulted from the component built, that need their own set of records (e.g. `DropDownList`, `Lookup`).  
+All controls in this list have a property `DataSource` that will be set to the data of the corresponding field in the [`DataSources`](#datasources) property. This will be done internally by the component _after_ `get bound source {field}`.  
+This list is accessible by field and then by index, i.e.  
+`form.BoundControls.{field}` will give a list of all bound controls that load from that field and  
+`form.BoundControls.{field}.0` will give access to the control and its properties. However this is not reliable as the control itself is created twice (and destroyed once) during [the LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones)
+
+Synopsis (for a `DropDownList`):  
+`form.BoundControls.{field}.0.SelectedItem.Value = some field holding an ID from the same table as {field}`  
+`form.Data.{another field} = form.BoundControls.{field}.0.SelectedItem.Text`
+
+##### ContextItem and ContextData
+In a `form` the `ContextItem` is the same as [`CurrentItem`](#currentitem-and-currentitemdata) but is loaded only before `get bound source {field}` and each time the component is built. After these operations the property is discarded i.e. `form.ContextItem = `.  
+`ContextData` is a shorthand for `ContextItem.Data` thus, in a `form`, the `ContextData` holds the same record as `CurrentItem.Data` as long as `ContextItem` is not empty.  
+
+Synopsis:  
+`a view parameter = form.ContextData.{field}`
 
 ##### DataSources
+`DataSources` holds a subset of the form record that is found in [`CurrentItem.Data`](#currentitem-and-currentitemdata).  
+In `DataSources` are put those fields that are detected to be used by [`BoundControls`](#boundcontrols). Each field should be set a data source at `get bound sources` or `get bound source {field}` for the bound controls to work.   
+The data source is typically provided by [`commander`](commander).
+
+Synopsis:  
+`form.DataSource.{field} = commander.LastResult`
 
 ##### Milestone
 
