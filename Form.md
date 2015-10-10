@@ -65,7 +65,7 @@ This is a list of "bound controls", resulted from the component built, that need
 All controls in this list have a property `DataSource` that will be set to the data of the corresponding field in the [`DataSources`](#datasources) property. This will be done internally by the component _after_ `get bound source {field}`.  
 This list is accessible by field and then by index, i.e.  
 `form.BoundControls.{field}` will give a list of all bound controls that load from that field and  
-`form.BoundControls.{field}.0` will give access to the control and its properties. However this is not reliable as the control itself is created twice (and destroyed once) during [the LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones)
+`form.BoundControls.{field}.0` will give access to the first control and its properties. However this is not reliable as the control itself is created twice (and destroyed once) during [the LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones)
 
 Synopsis (for a `DropDownList`):  
 `form.BoundControls.{field}.0.SelectedItem.Value = some field holding an ID from the same table as {field}`  
@@ -87,8 +87,19 @@ Synopsis:
 `form.DataSource.{field} = commander.LastResult`
 
 ##### Milestone
+This property is used to raise [custom milestones](About-components#custom-milestones).  
+Has to be set by a developer in a flow.
+
+Synopsis:  
+`form.Milestone = my notification to be chained`
 
 ##### PassLastCheck
+`PassLastCheck` is used in the `form` checks mechanism that verifies if a command should be performed when called.
+This property should be set when a check is set to raise a [custom milestone](About-components#custom-milestones).  
+Can be set to true to signal the operation can continue.
+
+Synopsis:  
+`form.PassLastCheck = {true|false}`
 
 ##### ReceiveData
 Loads the data and displays it. First it empties [`CurrentItem`](#currentitem-and-currentitemdata) and then loads the data into [`CurrentItem.Data`](##currentitem-and-currentitemdata). If set to empty will also make [`CurrentItem`](#currentitem-and-currentitemdata) empty.  
