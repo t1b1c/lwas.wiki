@@ -1,5 +1,7 @@
 ## Usage
-The `FormViewWebPart` component (short-named `form`) is used to work with a single record at a time, displayed as a form. This is a [working component](About-components#working-components). The `form` is meant to allow the user to perform CRUD operations on data, but does not execute those operations on the database. For this to happen the operations must be chained to the database operations component [`commander`](commander).
+The `FormViewWebPart` component (short-named `form`) is used to work with a single record at a time, displayed as a form.  
+This is a [working component](About-components#working-components).  
+The `form` is meant to allow the user to perform CRUD operations on data, but does not execute those operations on the database. For this to happen the operations must be chained to the database operations component [`commander`](commander).
 
 A typical `form` looks like bellow:
 [[/images/example_form.png]]
@@ -36,10 +38,7 @@ Synopsis:
 or  
 `another field maybe in another component = form.CurrentItem.Data.{some field}`
 
-The `form` should always have a current item. However it can become empty in workflow either because of a  
-`form.ReceiveData = `  
-or  
-`form.ReceiveData = commander.LastReader` and `LastReader` is empty.
+The `form` should always have a current item. However `CurrentItem` can be set empty (i.e. `CurrentItem.Data` does not exists and will throw an exception) by [`ReceiveData`](#receivedata)
 
 ##### Command
 This property is used to make the `form` perform specific CRUD operations on the data.  
