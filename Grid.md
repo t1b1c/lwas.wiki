@@ -1,4 +1,7 @@
 ## Usage
+The `GridViewWebPart` (short-named `grid`) is used to work with multiple records at a time, displayed as a table with columns and rows. The data is typically displayed in rows with the columns holding labels to identify each field. Data can be filtred and displayed in multiple pages.  
+This is a [working component](About-components#working-components).  
+The `grid` is meant to allow the user to perform CRUD operations on data, but does not execute those operations on the database. For this to happen the operations must be chained to the database operations component [`commander`](commander).
 
 A typical `grid` looks like bellow:  
 [[/images/example_grid.png]]
@@ -7,18 +10,46 @@ A typical `grid` looks like bellow:
 Read the note regarding life cycle on [working components](About-components#working-components).  
 The list bellow does not include the milestones in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones).  
 
-`get bound source {field}` is raised for each field and for each item and for each time the component is built.
+The `grid` has the same lifetime as `form`. The specifics are bellow:
+
+* `get bound source {field}` is raised for each field and for each [item](#items) and for each time the component is built.
+* `select` is a [command notification milestone](About-components#command-notification-milestones) specific to `grid`. Occurs _after_ [the command select](grid#command) has been done
+* `item` is raised by the `grid` _after_ `select` if it has set a `CurrentItem`
 
 ## References
 The following are the relevant properties of this component.
 
 ##### CurrentItem and CurrentItem.Data
+Same as in [`form`](form#currentitem-and-currentitemdata) except the `grid` doesn't always have a `CurrentItem`.
+
+In a `grid` the `CurrentItem` is set internally by a [`select` command](#command) or an [`insert` command](#command).
 
 ##### ContextItem and ContextData
-In a `grid` the `ContextItem` behaves differently than in a `form` because the `grid` can have more than one [`item`](#items).  
+In a `grid` the `ContextItem` behaves differently than in a [`form`](form) because the `grid` can have more than one [`item`](#items).  
 `ContextItem` is set to each [`item`](#items) before `get bound source {field}` for that item and during each build of the component, before building that item.  
 By chaining `get bound source {field}` this property makes available item data, similar to [`CurrentItem`](#currentitem-and-currentitemdata) but for each [`item`](#items).  
 That makes possible to set a [`DataSources`](#datasources) field with data related to other fields in the same item.  
 Also `ContextData` is available to control properties expressions, as these are build during the item build. Even though the control properties expressions are evaluated later, after [`last-build`](#lifetime), they preserve the data that was set to their operands when they were built.   
 
+##### Command
+Same as in [`form`](form#currentitem-and-currentitemdata) with some changes.  
+
+The `insert` command doesn't discard the `CurrentItem` (as the [`form`](form#currentitem-and-currentitemdata) does) but instead deactivates it and creates a new [`item`](#items) with an empty record and sets it to `CurrentItem`.
+
+The `grid` has a special `command` called `select`.  
+The `select` command has to be raised from a control in a `grid` row with `CommandName` property (e.g. `Button`, `LinkButton`, `ImageButton`).  
+The `select` command has no effect if sent from flows.  
+The `select` command will activate the [`item`](#items) corresponding to the `grid` row that has the control that sent it. 
+
 ##### Items
+An `item` holds in `Data` a record built from all `pull` and `push` from all controls from the `Template` section of the `grid`. 
+`Items` is a list of all items the `grid` knows at a certain time. This list can be changed by CRUD operations (`insert`, `update`, `delete`) or by [`ReceiveData`](#receivedata).
+
+##### Paginater
+The `paginater` property 
+
+
+##### ReceiveData
+Same as in [`form`](form#receivedata) except the `grid` doesn't set the `CurrentItem` but instead loads the data in [`items`](#items). 
+
+Not all data set to `ReceiveData` is loaded into [`items`](#items). Only the data that match the `grid` filters and [`paginater`](#paginater) current page is loaded, the rest is skipped.
