@@ -19,17 +19,7 @@ The `grid` has the same lifetime as `form`. The specifics are bellow:
 ## References
 The following are the relevant properties of this component.
 
-##### CurrentItem and CurrentItem.Data
-Same as in [`form`](form#currentitem-and-currentitemdata) except the `grid` doesn't always have a `CurrentItem`.
-
-In a `grid` the `CurrentItem` is set internally by a [`select` command](#command) or an [`insert` command](#command).
-
-##### ContextItem and ContextData
-In a `grid` the `ContextItem` behaves differently than in a [`form`](form) because the `grid` can have more than one [`item`](#items).  
-`ContextItem` is set to each [`item`](#items) before `get bound source {field}` for that item and during each build of the component, before building that item.  
-By chaining `get bound source {field}` this property makes available item data, similar to [`CurrentItem`](#currentitem-and-currentitemdata) but for each [`item`](#items).  
-That makes possible to set a [`DataSources`](#datasources) field with data related to other fields in the same item.  
-Also `ContextData` is available to control properties expressions, as these are build during the item build. Even though the control properties expressions are evaluated later, after [`last-build`](#lifetime), they preserve the data that was set to their operands when they were built.   
+##### Checks
 
 ##### Command
 Same as in [`form`](form#currentitem-and-currentitemdata) with some changes.  
@@ -40,6 +30,26 @@ The `grid` has a special `command` called `select`.
 The `select` command has to be raised from a control in a `grid` row with `CommandName` property (e.g. `Button`, `LinkButton`, `ImageButton`).  
 The `select` command has no effect if sent from flows.  
 The `select` command will activate the [`item`](#items) corresponding to the `grid` row that has the control that sent it. 
+
+##### ContextItem and ContextData
+In a `grid` the `ContextItem` behaves differently than in a [`form`](form) because the `grid` can have more than one [`item`](#items).  
+`ContextItem` is set to each [`item`](#items) before `get bound source {field}` for that item and during each build of the component, before building that item.  
+By chaining `get bound source {field}` this property makes available item data, similar to [`CurrentItem`](#currentitem-and-currentitemdata) but for each [`item`](#items).  
+That makes possible to set a [`DataSources`](#datasources) field with data related to other fields in the same item.  
+Also `ContextData` is available to control properties expressions, as these are build during the item build. Even though the control properties expressions are evaluated later, after [`last-build`](#lifetime), they preserve the data that was set to their operands when they were built.   
+
+##### CurrentItem and CurrentItem.Data
+Same as in [`form`](form#currentitem-and-currentitemdata) except the `grid` doesn't always have a `CurrentItem`.
+
+In a `grid` the `CurrentItem` is set internally by a [`select` command](#command) or an [`insert` command](#command).
+
+##### DisablePaginater
+
+##### DisableFilters
+
+##### Filter
+
+##### FilterItems
 
 ##### Items
 An `item` holds in `Data` a record built from all `pull` and `push` from all controls from the `Template` section of the `grid`. 
