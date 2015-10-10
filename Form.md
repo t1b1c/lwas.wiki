@@ -91,9 +91,11 @@ In a `form` the `ContextItem` is the same as [`CurrentItem`](#currentitem-and-cu
 
 Synopsis:  
 `a view parameter = form.ContextData.{field}`
+
 ##### CurrentItem and CurrentItem.Data
-The `CurrentItem` stores the data currently loaded in the form and some other properties needed internally by the component.
-The important path is `CurrentItem.Data` which represents a record built from all `pull` and `push` of all properties of all controls in the `form`. This record depends solely on the component controls and not on the database record it gets in [`ReceiveData`](#receivedata). A database record must have at least the same columns to be compatible with the `form`.
+The `CurrentItem` stores the data currently loaded in the form and some other properties needed internally by the component. 
+The important path is `CurrentItem.Data` which represents a record built from all `pull` and `push` of all properties of all controls in the `form`. This record depends solely on the component controls and not on the database record it gets in [`ReceiveData`](#receivedata). A database record must have at least the same columns to be compatible with the `form`.  
+`CurrentItem.Data` is changed automatically by the controls that bind (`pull` and `push`) to its fields whenever an user interacts with them.
 
 Synopsis:  
 > This property is usually shortened to `form.Data`. Thus `form.Data equals form.CurrentItem.Data`  
