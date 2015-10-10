@@ -17,16 +17,18 @@ The `form` milestones:
 4. `item` is a [special milestone](About-components#component-specific-milestones) that notifies when a `CurrentItem` is set
 5. `view` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `view`](#command) has been done. 
 6. `edit` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `edit`](#command) has been done.
-7. `save` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `save`](#command) has been done.
-8. `save-insert` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is new i.e. created with `insert`. E.g. can be chained with `commander.ExecuteKey = {some table}_insert`
-9. `save-update` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is not new i.e. was set by [`ReceiveData`](#receivedata). E.g. can be chained with `commander.ExecuteKey = {some table}_update`
-10. `saved` is a [special milestone](About-components#component-specific-milestones) that notifies when the actual save operation has been performed
-11. `delete` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `delete`](#command) has been done.
-12. `save-delete` is a [special milestone](About-components#component-specific-milestones) that notifies when the delete operation requires the storage to carry on the operation. It occurs after the `delete` command was given and when the component is in the `completion` phase. E.g. can be chained with `commander.ExecuteKey = {some table}_delete`
-13. `deleted` is a [special milestone](About-components#component-specific-milestones) that notify when the actual delete operation has been performed
-14. `insert` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `insert`](#command) has been done. 
-15. `reset` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `reset`](#command) has been done. 
-16. `last-build` occurs in the `completion` phase right before the component is built the second time but after the CRUD operations were completed. This is the latest point when the component can change the [`CurrentItem`](#currentitem-and-currentitemdata).
+7. `saving` is a [command notification](About-components#command-notification-milestones) raised _before_ the [`checks`](#checks) verification on [the command `save`](#command)
+8. `save` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `save`](#command) has been done.
+9. `save-insert` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is new i.e. created with `insert`. E.g. can be chained with `commander.ExecuteKey = {some table}_insert`
+10. `save-update` is a [special milestone](About-components#component-specific-milestones) that notifies when the save operation requires the storage to carry on the operation. It occurs after `save` command was given and when the component is in the `completion` phase and if the record is not new i.e. was set by [`ReceiveData`](#receivedata). E.g. can be chained with `commander.ExecuteKey = {some table}_update`
+11. `saved` is a [special milestone](About-components#component-specific-milestones) that notifies when the actual save operation has been performed
+12. `deleting` is a [command notification](About-components#command-notification-milestones) raised _before_ the [`checks`](#checks) verification on [the command `delete`](#command)
+13. `delete` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `delete`](#command) has been done.
+14. `save-delete` is a [special milestone](About-components#component-specific-milestones) that notifies when the delete operation requires the storage to carry on the operation. It occurs after the `delete` command was given and when the component is in the `completion` phase. E.g. can be chained with `commander.ExecuteKey = {some table}_delete`
+15. `deleted` is a [special milestone](About-components#component-specific-milestones) that notify when the actual delete operation has been performed
+16. `insert` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `insert`](#command) has been done. 
+17. `reset` is a [command notification](About-components#command-notification-milestones) raised _after_ [the command `reset`](#command) has been done. 
+18. `last-build` occurs in the `completion` phase right before the component is built the second time but after the CRUD operations were completed. This is the latest point when the component can change the [`CurrentItem`](#currentitem-and-currentitemdata).
 
 ## References
 The following are the relevant properties of this component.
@@ -43,6 +45,27 @@ Synopsis (for a `DropDownList`):
 `form.Data.{another field} = form.BoundControls.{field}.0.SelectedItem.Text`
 
 ##### Checks
+The `Checks` property is a list of `check` that are automatically executed on a specific [`command`](#command).  
+The list is accessible by the command and then by index e.g.  
+`form.Checks.save.0` will give access to the first `check` on the [`save` `command`](#command).
+
+A `check` is a list of validations that have to pass before a [`command`](#command) is done. If any `check` fails, the `command` is ignored.  
+The `check` properties set how it works:
+
+* `Error` is the error message the `form` will set if the check fails
+* `Milestone` can be set to a [custom milestone](About-components#custom-milestones) to be chained in workflow. In this case the `check` success or failure is set by [`PassLastCheck`](#passlastcheck) 
+* `Expression` can be set to an expression. In this case the `check` success or failure is set by the expression evaluation result. 
+
+Synopsis (the `check` must first be created in the Checks section):  
+```
+form.Checks.{command}.0.Error = some error message
+form.Checks.{command}.0.Milestone = some custom milestone
+```  
+or
+```
+form.Checks.{command}.0.Error = some error message
+form.Checks.{command}.0.Expression = some expression
+```
 
 ##### Command
 This property is used to make the `form` perform specific CRUD operations on the data.  
@@ -97,9 +120,9 @@ Synopsis:
 `form.Milestone = my notification to be chained`
 
 ##### PassLastCheck
-`PassLastCheck` is used in the `form` checks mechanism that verifies if a command should be performed when called.
-This property should be set when a check is set to raise a [custom milestone](About-components#custom-milestones).  
-Can be set to true to signal the operation can continue.
+`PassLastCheck` is used by [`checks`](#checks).  
+This property should be set when a [`check`](#checks) is set to raise a [custom milestone](About-components#custom-milestones).  
+Can be set to `true` in flows to signal the operation can continue.
 
 Synopsis:  
 `form.PassLastCheck = {true|false}`
