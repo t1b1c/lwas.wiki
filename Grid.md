@@ -69,7 +69,7 @@ A `FilterItem` has the same structure as an [`Item`](#items) but `FilterItems.Da
 `FilterItem.Data` is changed automatically by the controls that bind (pull and push) to its fields whenever an user interacts with them.
 
 ##### Items
-`Items` is a list of all items the `grid` knows at a certain time.  
+`Items` is a list of all `item` the `grid` knows at a certain time.  
 This list can be changed by CRUD operations (`insert`, `update`, `delete`) or by [`ReceiveData`](#receivedata).
 
 `Items` is accessible by index e.g.:  
