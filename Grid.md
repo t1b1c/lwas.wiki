@@ -27,10 +27,11 @@ Same as in [`form`](form#command) with some changes.
 
 The `insert` command doesn't discard the `CurrentItem` (as the [`form`](form#currentitem-and-currentitemdata) does) but instead deactivates it and creates a new [`item`](#items) with an empty record and sets it to `CurrentItem`.
 
-The `grid` has a special `command` called `select`.  
+The `grid` has a special `command` called `select` that sets internally the `CurrentItem`.  
 The `select` command has to be raised from a control in a `grid` row with `CommandName` property (e.g. `Button`, `LinkButton`, `ImageButton`).  
 The `select` command has no effect if sent from flows.  
-The `select` command will activate the [`item`](#items) corresponding to the `grid` row that has the control that sent it. 
+The `select` command will activate the [`item`](#items) corresponding to the `grid` row that has the control that sent it and set that `item` as `CurrentItem`.  
+The `select` command doesn't de-activate the previously activated `items`.
 
 ##### ContextItem and ContextData
 In a `grid` the `ContextItem` behaves differently than in a [`form`](form) because the `grid` can have more than one [`item`](#items).  
@@ -78,7 +79,7 @@ This list can be changed by CRUD operations (`insert`, `update`, `delete`) or by
 Each `item` is rendered in one or more `grid` rows, depending on the Template section of the `grid`.  
 An `Item.Data` is changed automatically by the controls that bind (`pull` and `push`) to its fields whenever an user interacts with them.  
 The grid can have multiple `items` active although only one is the [`CurrentItem`](#currentitem).  
-Any [`command`] will be run against all active `items`.
+Any [`command`](#command) will be run against all active `items`.
 
 ##### Paginater
 The `paginater` property controls the `grid` pagination through several properties and internal operations launched by the VCR-like buttons (`<|`, `<<`, `>>`, `|>`).  
