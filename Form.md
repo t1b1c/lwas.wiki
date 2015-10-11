@@ -95,14 +95,6 @@ or
 
 The `form` should always have a current item. However `CurrentItem` can be set empty (i.e. `CurrentItem.Data` does not exists and will throw an exception) by [`ReceiveData`](#receivedata)
 
-##### DataSources
-`DataSources` holds a subset of the form record that is found in [`CurrentItem.Data`](#currentitem-and-currentitemdata).  
-In `DataSources` are put those fields that are detected to be used by [`bound controls`](#currentitemboundcontrols). Each field should be set a data source at `get bound sources` or `get bound source {field}` for the bound controls to work.   
-The data source is typically provided by [`commander`](commander).
-
-Synopsis:  
-`form.DataSource.{field} = commander.LastResult`
-
 ##### CurrentItem.BoundControls
 This is a list of "bound controls", resulted from the component built, that need their own set of records (e.g. `DropDownList`, `Lookup`).  
 All controls in this list have a property `DataSource` that will be set to the data of the corresponding field in the [`DataSources`](#datasources) property. This will be done internally by the component _after_ `get bound source {field}`.  
@@ -113,6 +105,14 @@ This list is accessible by field and then by index, i.e.
 Synopsis (for a `DropDownList`):  
 `form.CurrentItem.BoundControls.{field}.0.SelectedItem.Value = some field holding an ID from the same table as {field}`  
 `form.Data.{another field} = form.CurrentItem.BoundControls.{field}.0.SelectedItem.Text`
+
+##### DataSources
+`DataSources` holds a subset of the form record that is found in [`CurrentItem.Data`](#currentitem-and-currentitemdata).  
+In `DataSources` are put those fields that are detected to be used by [`bound controls`](#currentitemboundcontrols). Each field should be set a data source at `get bound sources` or `get bound source {field}` for the bound controls to work.   
+The data source is typically provided by [`commander`](commander).
+
+Synopsis:  
+`form.DataSource.{field} = commander.LastResult`
 
 ##### Milestone
 This property is used to raise [custom milestones](About-components#custom-milestones).  
