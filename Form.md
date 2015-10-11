@@ -95,6 +95,14 @@ or
 
 The `form` should always have a current item. However `CurrentItem` can be set empty (i.e. `CurrentItem.Data` does not exists and will throw an exception) by [`ReceiveData`](#receivedata)
 
+`CurrentItem` has other properties which are set internally but are also available in flows:  
+* [`CurrentItem.BoundControls`](#currentitemboundcontrols) 
+* `CurrentItem.IsReadOnly` if set to `false` makes the `item` active; `true` makes the `item` inactive
+* `CurrentItem.IsNew` if set to `true` will make the `grid` raise [`save-insert`](#lifetime); `false` will raise [`save-update`](#lifetime)
+* `CurrentItem.IsValid` if set to `false` will make the `form` to be mark the `InvalidMember`.
+* `CurrentItem.InvalidMember` sets the field from `CurrentItem.Data` that is erroneous and will be visually marked if `CurrentItem.IsValid equals false`
+* `CurrentItem.HasChanges` only if this property is set to `true` the `grid` will raise [`save-insert` or `save-update`](#lifetime) upon [the `save` command](#command) for that `item`
+
 ##### CurrentItem.BoundControls
 This is a list of "bound controls", resulted from the component built, that need their own set of records (e.g. `DropDownList`, `Lookup`).  
 All controls in this list have a property `DataSource` that will be set to the data of the corresponding field in the [`DataSources`](#datasources) property. This will be done internally by the component _after_ `get bound source {field}`.  
