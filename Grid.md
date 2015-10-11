@@ -102,6 +102,14 @@ The `paginater` property controls the `grid` pagination through several properti
 `grid.Paginater.StartIndex` is computed from `CurrentPage` and `PageSize` and used by the `grid` in each [`ReceiveData`](#receivedata) to determine the data that is loaded into [`items`](#items)
 
 ##### ReceiveData
-Same as in [`form`](form#receivedata) except the `grid` doesn't set the `CurrentItem` but instead loads the data in [`items`](#items). 
+Same as in [`form`](form#receivedata) except the `grid` doesn't set the `CurrentItem` but instead loads the data in [`items`](#items).  
+For each data record it adds an [`item`](#items) and sets 
+```
+item.IsCurrent = false
+item.IsReadonly = true
+item.IsNew = false
+item.IsValid = true
+item.HasChanges = false
+```
 
 Not all data set to `ReceiveData` is loaded into [`items`](#items). Only the data that match the [`grid` filters](#filter) and [`Paginater.CurrentPage`](#paginater) is loaded, the rest is skipped.
