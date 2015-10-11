@@ -69,12 +69,22 @@ A `FilterItem` has the same structure as an [`Item`](#items) but `FilterItems.Da
 `FilterItem.Data` is changed automatically by the controls that bind (pull and push) to its fields whenever an user interacts with them.
 
 ##### Items
-An `item` holds in `Data` a record built from all `pull` and `push` from all controls from the `Template` section of the `grid`.  
 `Items` is a list of all items the `grid` knows at a certain time.  
 This list can be changed by CRUD operations (`insert`, `update`, `delete`) or by [`ReceiveData`](#receivedata).
 
 `Items` is accessible by index e.g.:  
 `grid.Items.0.Data.{some fields} = some value or other field`
+An `item` has a set of properties which are set internally but are also available in flows:  
+* `{item}.BoundControls` is similar to [form bound controls](Form#currentitemboundcontrols) except it's accessible by `grid.Items.0.BoundControls` instead of `form.CurrentItem.BoundControls`
+* '{item}.Data` is a record built from all `pull` and `push` from all controls from the `Template` section of the `grid`
+* `{item}.IsCurrent` sets if the `item` is the `CurrentItem`(#currentitem).
+* `{item}.IsGrouping` if set to `true` will be rendered by the `grid` as defined by `Grouping` section 
+* `{item}.IsReadOnly` if set to `false` makes the `item` active; `true` makes the `item` inactive
+* `{item}.IsNew` if set to `true` will make the `grid` raise [`save-insert`](#lifetime); `false` will raise [`save-update`](#lifetime)
+* `{item}.IsTotals` if set to `true` will be rendered by the `grid` as defined by `Totals` section and will hold a sum of values of its `Data` fields as computed by the `grid`.
+* `{item}.IsValid` if set to `false` will make the corresponding `grid` row(s) that contain controls that have `pull` and `push` in `{item}.Data` to be mark the `InvalidMember`.
+* `{item}.InvalidMember` sets the field from `{item}.Data` that is erroneous and will be visually marked if `{item}.IsValid equals false`
+* `{item}.HasChanges` only if this property is set to `true` the `grid` will raise [`save-insert` or `save-update`](#lifetime) upon [the `save` command](#command) for that `item`
 
 Each `item` is rendered in one or more `grid` rows, depending on the Template section of the `grid`.  
 An `Item.Data` is changed automatically by the controls that bind (`pull` and `push`) to its fields whenever an user interacts with them.  
