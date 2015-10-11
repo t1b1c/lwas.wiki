@@ -99,8 +99,8 @@ The `form` should always have a current item. However `CurrentItem` can be set e
 This is a list of "bound controls", resulted from the component built, that need their own set of records (e.g. `DropDownList`, `Lookup`).  
 All controls in this list have a property `DataSource` that will be set to the data of the corresponding field in the [`DataSources`](#datasources) property. This will be done internally by the component _after_ `get bound source {field}`.  
 This list is accessible by field and then by index, i.e.  
-`form.BoundControls.{field}` will give a list of all bound controls that load from that field and  
-`form.BoundControls.{field}.0` will give access to the first control and its properties. However this is not reliable as the control itself is created twice (and destroyed once) during [the LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones)
+`form.CurrentItem.BoundControls.{field}` will give a list of all bound controls that load from that field and  
+`form.CurrentItem.BoundControls.{field}.0` will give access to the first control and its properties. However this is not reliable as the control itself is created twice (and destroyed once) during [the LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones)
 
 Synopsis (for a `DropDownList`):  
 `form.CurrentItem.BoundControls.{field}.0.SelectedItem.Value = some field holding an ID from the same table as {field}`  
