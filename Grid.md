@@ -75,7 +75,7 @@ This list can be changed by CRUD operations (`insert`, `update`, `delete`) or by
 `Items` is accessible by index e.g.:  
 `grid.Items.0.Data.{some fields} = some value or other field`
 An `item` has a set of properties which are set internally but are also available in flows:  
-* `{item}.BoundControls` is similar to [form bound controls](Form#currentitemboundcontrols) except it's accessible by `grid.Items.0.BoundControls` instead of `form.CurrentItem.BoundControls`
+* `{item}.BoundControls` is similar to [form bound controls](Form#currentitemboundcontrols) except it's accessible by `grid.Items.{index}.BoundControls` instead of `form.CurrentItem.BoundControls`
 * '{item}.Data` is a record built from all `pull` and `push` from all controls from the `Template` section of the `grid`
 * `{item}.IsCurrent` sets if the `item` is the `CurrentItem`(#currentitem).
 * `{item}.IsGrouping` if set to `true` will be rendered by the `grid` as defined by `Grouping` section 
