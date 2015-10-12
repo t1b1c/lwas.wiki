@@ -21,7 +21,8 @@ The data is recovered from the page on each postback (partial or not) and is los
 Working components have a slightly different life cycle because of how ASP.NET works. It's important to note that 
 > these components are built twice during a page request, first to recover the controls values, second to re-display the screen.
 
-The first build occurs in the _creation phase_ and the second in the _completion phase_ in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones). Consequently no change will be performed on the component past the _completion phase_.
+The first build occurs in the _creation phase_ and the second in the _completion phase_ in [the general LWAS lifetime](http://lwas.codeplex.com/wikipage?title=Lifecycle%20and%20milestones). Consequently changes can't be done earlier than _creation phase_ (because components or their properties do not exist) and no change will be performed on the component past the _completion phase_.
+
 ##### Infrastructure components. 
 These components are wiring LWAS onto the ASP.NET Page and are not meant to be directly interactive to the user. However each has a certain role in the user interface and are often involved in workflow. Typically infrastructure components are [static](#static-components)
 
