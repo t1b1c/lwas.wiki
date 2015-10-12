@@ -14,6 +14,10 @@ By the role in the user interface there are two types of components in a page
 ##### Working components. 
 These are (or can become) visible to the user and the user can interact with them. Most of the time working components are also [dynamic components](#dynamic-components).
 
+Working components store all their data in the page.  
+That allows them to keep the data between multiple page requests without a database in the back end.  
+The data is recovered from the page on each postback (partial or not) and is lost on navigation away from the page.
+
 Working components have a slightly different life cycle because of how ASP.NET works. It's important to note that 
 > these components are built twice during a page request, first to recover the controls values, second to re-display the screen.
 
